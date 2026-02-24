@@ -1,6 +1,12 @@
+import 'package:demo_app/pdfViewerScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+// Source - https://stackoverflow.com/a/76736046
+// Posted by Giraldi
+// Retrieved 2026-02-23, License - CC BY-SA 4.0
+
+import 'package:device_info_plus/device_info_plus.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -21,8 +27,19 @@ class HomeScreen extends StatelessWidget {
 
  
   Future<bool> requestPermission() async {
-    var status = await Permission.storage.request();
+
+   var permission =    PermissionStatus.granted;
+   print("permission   :::::::::::::::::: $permission");
+    
+ 
+    if(permission == PermissionStatus.granted ){
+     return true;
+    }else{
+         var status = await Permission.storage.request();
+   print("permission request :: status :: $status");
     return status.isGranted;
+    }
+ 
   }
 
  
@@ -42,6 +59,9 @@ class HomeScreen extends StatelessWidget {
   void openPDF(BuildContext context) async {
     bool permitted = await requestPermission();
 
+
+    print(" permission status ::: $permitted");
+
     if (!permitted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Permission Denied")),
@@ -55,7 +75,7 @@ class HomeScreen extends StatelessWidget {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => PdfViewerScreen(path: path),
+          builder: (context) => PdfViewerScreen(path: path),
         ),
       );
     }

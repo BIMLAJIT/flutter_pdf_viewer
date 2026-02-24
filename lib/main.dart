@@ -2,17 +2,22 @@
 import 'package:demo_app/demo.dart';
 import 'package:demo_app/demo3.dart';
 import 'package:demo_app/demo5.dart';
+import 'package:demo_app/demojson.dart';
 import 'package:demo_app/demolist.dart';
 import 'package:demo_app/home_page.dart';
+import 'package:demo_app/home_page1.dart';
+import 'package:demo_app/lochome.dart';
 import 'package:demo_app/login.dart';
 import 'package:demo_app/pdf_screen.dart';
+import 'package:demo_app/recipe.dart';
+import 'package:demo_app/recipes.dart';
 import 'package:flutter/material.dart';
 
 void main(){
  runApp(MaterialApp(
   debugShowCheckedModeBanner: false,
- //home: HomePage(), 
- home:HomePage(),
+ home: HomePage(), 
+
 
  ));
 }

@@ -1,4 +1,24 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> -->
+  <uses-permission android:name="android.permission.CAMERA" />
+    <!-- For Android 13+ use specific media permissions instead of WRITE_EXTERNAL_STORAGE -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    
+// Source - https://stackoverflow.com/a/57622749
+// Posted by Junsu Cho
+// Retrieved 2026-02-23, License - CC BY-SA 4.0
+
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" /> -->
+<!-- <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" /> -->
+<!-- If targeting older Android versions -->
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"  />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"  />
+
     <application
         android:label="demo_app"
         android:name="${applicationName}"
@@ -30,8 +50,7 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+            
 
     </application>
     <!-- Required to query activities that can process text, see:

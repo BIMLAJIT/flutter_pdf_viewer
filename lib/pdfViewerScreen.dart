@@ -11,9 +11,7 @@ class PdfViewerScreen extends StatelessWidget {
       appBar: AppBar(title: const Text("PDF Viewer")),
       body: PDF().fromPath(
         path,
-        // loadingWidget: const Center(child: CircularProgressIndicator()),
-        // errorWidget: (error) =>
-        //     Center(child: Text("Error: ${error.toString()}")),
+        
       ),
     );
   }
