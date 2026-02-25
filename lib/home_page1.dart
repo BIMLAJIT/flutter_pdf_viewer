@@ -1,3 +1,4 @@
+import 'package:demo_app/user_details.dart';
 import 'package:demo_app/user_model.dart';
 import 'package:flutter/material.dart';
 import 'api_service.dart';
@@ -31,8 +32,20 @@ class HomePage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal:   8.0),
                 child: Card(
                   child: ListTile(
-                    title: Text(users[index].firstName ?? 'Unknown'),
-                    // subtitle: Text(posts[index].body),
+                    onTap: () {
+                     Navigator.push( context, MaterialPageRoute( builder: (context) => UserDetailPage(user: users[index]),),
+                    );
+                     },
+                    title: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(users[index].firstName ?? 'Unknown'),
+                       Text("${users[index].age ?? 0}")
+                      ],
+                    ),
+                    trailing:Text("${users[index].birthDate ?? ""}") ,
+                    // subtitle:  Text("${users[index].age ?? 0}"),
                   ),
                 ),
               );

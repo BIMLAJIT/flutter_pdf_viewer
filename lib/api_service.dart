@@ -41,8 +41,8 @@ class ApiService {
     if (response.statusCode == 200) {
       print(" status code   ${response.statusCode}");
       print(" status body  ${response.body}");
-      var Data = jsonDecode(response.body);
-      List jsonData = Data["users"];
+      var data = jsonDecode(response.body);
+      List jsonData = data["users"];
       print("jsonData :::: $jsonData");
       return jsonData.map((e) => User.fromJson(e)).toList();
     } else {
